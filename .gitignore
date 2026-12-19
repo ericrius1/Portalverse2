@@ -1,0 +1,8 @@
+node_modules/
+dist/
+packages/weft/dist/
+packages/core/dist/
+*.tsbuildinfo
+.env*
+.DS_Store
+.cache/

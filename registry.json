@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "defaultWorldId": "sun-observatory",
+  "worlds": [
+    {
+      "id": "sun-observatory",
+      "name": "Golden Cloud Observatory",
+      "author": "Eric Levin",
+      "description": "Floating marble-and-brass promenade above a sunset sea of clouds, crowned by colossal rotating brass armillary rings.",
+      "accentColor": "#f59e0b",
+      "kind": "local",
+      "allowFlight": true,
+      "spawns": {
+        "default": {
+          "position": [0, 0, 34.5],
+          "yaw": 0
+        }
+      }
+    },
+    {
+      "id": "biolum-grove",
+      "name": "Bioluminescent Grove",
+      "author": "Eric Levin",
+      "description": "Nocturnal redwood cathedral under shimmering aurora curtains, with glowing mycelial veins, reactive mushrooms, and drifting spores.",
+      "accentColor": "#34d399",
+      "kind": "local",
+      "allowFlight": true,
+      "spawns": {
+        "default": {
+          "position": [0, 0, 34.5],
+          "yaw": 0
+        }
+      }
+    },
+    {
+      "id": "singing-dunes",
+      "name": "Singing Dunes",
+      "author": "Eric Levin",
+      "description": "Golden-hour erg of sharp-crested dunes, wind-rippled quartz sand, and weathered sandstone monolith arches framing the horizon.",
+      "accentColor": "#f0b46a",
+      "kind": "local",
+      "allowFlight": true,
+      "spawns": {
+        "default": {
+          "position": [0, 0, 34.5],
+          "yaw": 0
+        }
+      }
+    }
+  ]
+}

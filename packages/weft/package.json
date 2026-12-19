@@ -1,0 +1,78 @@
+{
+  "name": "@portalverse/weft",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A thin WebGPU kit: a frame is an explicit, ordered list of passes over named resources, and WGSL is the single definition of the data. With a Vite plugin for typed, hot-reloading .wgsl imports.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Eric Levin",
+  "keywords": [
+    "webgpu",
+    "wgsl",
+    "graphics",
+    "render-graph",
+    "gpu",
+    "vite-plugin",
+    "shaders"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/src/shader.d.ts",
+      "default": "./dist/src/shader.js"
+    },
+    "./live": {
+      "types": "./dist/src/live.d.ts",
+      "default": "./dist/src/live.js"
+    },
+    "./coplanar": {
+      "types": "./dist/src/coplanar.d.ts",
+      "default": "./dist/src/coplanar.js"
+    },
+    "./vite": {
+      "types": "./dist/plugin/vite.d.ts",
+      "default": "./dist/plugin/vite.js"
+    },
+    "./wgsl": {
+      "types": "./dist/plugin/wgsl.d.ts",
+      "default": "./dist/plugin/wgsl.js"
+    },
+    "./client": {
+      "types": "./client.d.ts"
+    },
+    "./shaders/*": "./dist/shaders/*",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/src/index.d.ts",
+  "weft": {
+    "shaders": "dist/shaders"
+  },
+  "files": [
+    "dist",
+    "src",
+    "plugin",
+    "shaders",
+    "client.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/clean-dist.mjs && tsc -p tsconfig.plugin.json && node scripts/declare.mjs && tsc -p tsconfig.json && node scripts/copy-shaders.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "wgsl_reflect": "^1.6.0"
+  },
+  "peerDependencies": {
+    "vite": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  }
+}

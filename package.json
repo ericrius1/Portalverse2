@@ -1,0 +1,31 @@
+{
+  "name": "portalverse2",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Eric Levin",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "description": "Open-source WebGPU portal metaverse built on Weft",
+  "scripts": {
+    "build:weft": "node packages/weft/scripts/clean-dist.mjs && tsc -p packages/weft/tsconfig.plugin.json && node packages/weft/scripts/declare.mjs && tsc -p packages/weft/tsconfig.json && node packages/weft/scripts/copy-shaders.mjs",
+    "declare:shaders": "node scripts/declare-shaders.mjs",
+    "dev": "node packages/weft/scripts/clean-dist.mjs && tsc -p packages/weft/tsconfig.plugin.json && node packages/weft/scripts/declare.mjs && tsc -p packages/weft/tsconfig.json && node packages/weft/scripts/copy-shaders.mjs && vite",
+    "check:rooms": "node scripts/check-rooms.mjs",
+    "typecheck": "tsc -p packages/weft/tsconfig.plugin.json && node packages/weft/scripts/declare.mjs && tsc -p packages/weft/tsconfig.json && node packages/weft/scripts/copy-shaders.mjs && node scripts/declare-shaders.mjs && tsc --noEmit",
+    "build": "node packages/weft/scripts/clean-dist.mjs && tsc -p packages/weft/tsconfig.plugin.json && node packages/weft/scripts/declare.mjs && tsc -p packages/weft/tsconfig.json && node packages/weft/scripts/copy-shaders.mjs && node scripts/declare-shaders.mjs && node scripts/check-rooms.mjs && tsc --noEmit && vite build",
+    "test": "node --test packages/weft/test/*.test.mjs && vitest run",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@portalverse/weft": "workspace:*",
+    "@portalverse/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@webgpu/types": "^0.1.74",
+    "typescript": "^5.9.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}

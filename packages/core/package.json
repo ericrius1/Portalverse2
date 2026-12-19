@@ -1,0 +1,16 @@
+{
+  "name": "@portalverse/core",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Eric Levin",
+  "type": "module",
+  "description": "Core portal engine, room contract, and first-person controller for Portalverse2",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@portalverse/weft": "workspace:*"
+  }
+}

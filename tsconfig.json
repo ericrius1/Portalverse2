@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "types": ["@webgpu/types", "vite/client", "node"],
+    "paths": {
+      "@portalverse/core": ["./packages/core/src/index.ts"],
+      "@portalverse/core/*": ["./packages/core/src/*"],
+      "@portalverse/worlds/*": ["./worlds/*"]
+    }
+  },
+  "include": [
+    "app",
+    "packages/core/src",
+    "worlds",
+    "scripts/roomBuildBudget.ts",
+    "vite.config.ts",
+    "vitest.config.ts"
+  ]
+}
