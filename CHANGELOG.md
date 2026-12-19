@@ -15,6 +15,7 @@ All notable changes to Portalverse2 are documented here. Format follows [Keep a 
 
 ### Design decisions
 - The gate counts what reaches the GPU by wrapping the WebGPU encoder methods (passes, draws, render bundles, dispatches) rather than trusting what a room or the engine reports. Leaks are measured both from the kit's own resource sets and from every GPU buffer and texture created, so a room's raw WebGPU calls are caught too.
+- Only main-thread blocks that start while a room loads are charged to it (collected with `takeRecords()`, since the browser reports them late): a block already running when the load began belongs to the page.
 - Counts are the same on any GPU, so CI enforces them on Chrome's software GPU (SwiftShader) with no graphics card and no network. GPU time depends on the hardware, so it is reported on real GPUs but never enforced.
 - Limits are deliberately loose against the starter rooms (6 draw calls and about 25,000 triangles at most) so there is room to build, and tight enough to catch a room that would stutter or leak.
 

@@ -58,9 +58,16 @@ const message = (err: unknown) => (err instanceof Error ? err.message : String(e
 
 // (long tasks: the browser reports main-thread tasks of 50 ms or more)
 const longTasks: PerformanceEntry[] = [];
+let longTaskObserver: PerformanceObserver | null = null;
 try {
-  new PerformanceObserver((list) => { longTasks.push(...list.getEntries()); }).observe({ type: 'longtask', buffered: false });
+  longTaskObserver = new PerformanceObserver((list) => { longTasks.push(...list.getEntries()); });
+  longTaskObserver.observe({ type: 'longtask', buffered: false });
 } catch { /* not supported: the longest block reads as under 50 ms */ }
+/** every long task so far, including those the browser hasn't delivered to the observer yet */
+const takeLongTasks = () => {
+  if (longTaskObserver) longTasks.push(...longTaskObserver.takeRecords());
+  return longTasks.splice(0);
+};
 
 function held(kit: Kit) {
   return {
@@ -202,9 +209,11 @@ async function main() {
       errors.push(`load: ${message(err)}`);
       return m;
     }
-    m.loadMs = performance.now() - t0;
-    m.longestTaskMs = Math.max(0, ...longTasks.filter((t) => t.startTime + t.duration >= t0).map((t) => t.duration));
-    longTasks.length = 0;
+    const t1 = performance.now();
+    m.loadMs = t1 - t0;
+    // (only blocks that start while the room loads are its own: one already running when it began is the page's)
+    await nextFrame();
+    m.longestTaskMs = Math.max(0, ...takeLongTasks().filter((t) => t.startTime >= t0 && t.startTime < t1).map((t) => t.duration));
     if (host.state !== 'mounted') return m;
     m.gpuMemoryBytes = Math.max(0, kit.memory().total - before.bytes);
 
