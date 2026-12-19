@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [weft({ types: false })],
   test: {
     environment: 'node',
-    include: ['packages/core/src/__tests__/**/*.test.ts', 'worlds/**/*.test.ts'],
+    include: ['packages/core/src/__tests__/**/*.test.ts', 'worlds/**/*.test.ts', 'app/**/*.test.ts'],
   },
   resolve: {
     alias: {

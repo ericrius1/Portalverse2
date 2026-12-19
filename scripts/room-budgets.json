@@ -1,1 +1,13 @@
-{ "roomBytes": 12582912, "fileBytes": 4194304, "textureEdge": 2048 }
+{
+  "roomBytes": 12582912,
+  "fileBytes": 4194304,
+  "textureEdge": 2048,
+  "runtime": {
+    "drawCalls": 30,
+    "triangles": 150000,
+    "gpuMemoryBytes": 33554432,
+    "loadMs": 8000,
+    "longestTaskMs": 100,
+    "frameCpuMs": 4
+  }
+}

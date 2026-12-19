@@ -2,6 +2,22 @@
 
 All notable changes to Portalverse2 are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0] - 2026-12-19
+
+### Added
+- **The Room Gate** (`pnpm run gate`): `scripts/room-gate.mjs` serves the built site and drives `gate.html` (`app/gate/`) in headless Chrome. Each room is loaded on its own, walked through four camera poses, unloaded, and loaded again. It fails a room over the runtime limits now in `scripts/room-budgets.json` (`runtime`): draw calls, triangles, GPU memory, load time, longest main-thread block, CPU per frame, anything left behind after unloading, and errors.
+- Unit tests for the gate's verdict and counters (`app/gate/limits.test.ts`).
+- A Room Gate step in `.github/workflows/ci.yml`, on Chrome's software GPU.
+
+### Changed
+- README now leads with the renderer: Weft is part of the project and grows with the rooms. AGENTS.md documents the gate, its limits, and how to improve the renderer.
+- GitHub Actions moved to their current major versions (Node 24 runtimes).
+
+### Design decisions
+- The gate counts what reaches the GPU by wrapping the WebGPU encoder methods (passes, draws, render bundles, dispatches) rather than trusting what a room or the engine reports. Leaks are measured both from the kit's own resource sets and from every GPU buffer and texture created, so a room's raw WebGPU calls are caught too.
+- Counts are the same on any GPU, so CI enforces them on Chrome's software GPU (SwiftShader) with no graphics card and no network. GPU time depends on the hardware, so it is reported on real GPUs but never enforced.
+- Limits are deliberately loose against the starter rooms (6 draw calls and about 25,000 triangles at most) so there is room to build, and tight enough to catch a room that would stutter or leak.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added

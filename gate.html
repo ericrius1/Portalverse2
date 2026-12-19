@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portalverse2 · Room Gate</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0a0d14; color: #e5e7eb; }
+      body { margin: 0; padding: 24px; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      p { margin: 0 0 16px; color: #9ca3af; font-size: 14px; }
+      canvas { width: 640px; height: 360px; display: block; border-radius: 8px; background: #000; margin-bottom: 16px; }
+      table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; margin-bottom: 20px; }
+      th, td { text-align: left; padding: 4px 12px 4px 0; border-bottom: 1px solid #1f2937; }
+      th { color: #9ca3af; font-weight: 500; }
+      .ok { color: #34d399; }
+      .fail { color: #f87171; font-weight: 600; }
+      .muted { color: #6b7280; }
+    </style>
+  </head>
+  <body>
+    <h1>Room Gate</h1>
+    <p id="status">Starting…</p>
+    <canvas id="canvas"></canvas>
+    <div id="report"></div>
+    <script type="module" src="/app/gate/main.ts"></script>
+  </body>
+</html>

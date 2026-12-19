@@ -16,5 +16,7 @@ export default defineConfig({
   build: {
     target: 'es2022',
     outDir: 'dist',
+    // (the app, and the Room Gate page that `pnpm run gate` drives)
+    rollupOptions: { input: { main: resolve(__dirname, 'index.html'), gate: resolve(__dirname, 'gate.html') } },
   },
 });
